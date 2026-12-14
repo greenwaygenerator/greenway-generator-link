@@ -700,7 +700,7 @@ footer {
             rgba(0,10,30,0.1),
             rgba(0,10,30,0.35)
         ),
-        url("generator_banner_photo.png");
+        url("./images/generator_banner_photo.png");
 
     background-size: cover;
     background-position: center;
