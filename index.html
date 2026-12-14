@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Monitoring System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  </div>
+
+
+<aside class="sidebar">
+  <div class="brand">⚡ Generator<br><span>Monitor</span></div>
+  <nav>
+    <a class="active" href="#dashboard">⌂ Dashboard</a>
+    <a href="#units">▥ Generators</a>
+    <a href="#entry">＋ Inspection</a>
+    <a href="#records">▤ Reports</a>
+    <a href="#warnings">🔔 Warnings</a>
+    <a href="#service">🛠 Service</a>
+    <a href="#analytics">📊 Analytics</a>
+    <a href="#history">🕒 History</a>
+    <a href="#monthly">📅 Monthly</a>
+    <a href="#backup">💾 Backup</a>
+
+  </nav>
+  <div class="side-bottom">POWER MANAGEMENT<br>MADE EASY</div>
+</aside>
+
+<main class="main" id="dashboard">
+
+<header class="topbar">
+  <div><span class="dot"></span> System Online <span class="muted">| 8 Units</span></div>
+  <div id="today"></div>
+</header>
+<div class="top-banner">
+
+    <div class="banner-status">
+        <span class="online-dot"></span>
+        System Online
+        <span class="separator">|</span>
+        8 Units
+    </div>
+
+    <div class="banner-title">
+        <h1>GENERATOR<br>MONITORING SYSTEM</h1>
+        <p>Reliable Power... Always!</p>
+    </div>
+
+</div>
+</div>
+
+<section class="welcome">
+  <div>
+    <small>GENERATOR MANAGEMENT SYSTEM</small>
+    <h1>Dashboard Overview</h1>
+    <p>ජෙනරේටර් 8 හි දෛනික තත්ත්වය පරීක්ෂා කිරීම</p>
+  </div>
+  <button class="blue-btn" onclick="goEntry()">＋ Add Inspection</button>
+</section>
+
+<section class="stats">
+  <div class="stat fuel">
+    <div>⛽</div><span>Diesel Level</span>
+    <strong id="dieselStat">—</strong>
+    <small>Latest reading</small>
+  </div>
+  <div class="stat oil">
+    <div>💧</div><span>Oil Condition</span>
+    <strong id="oilStat">—</strong>
+    <small>Latest reading</small>
+  </div>
+  <div class="stat water">
+    <div>🌊</div><span>Water Level</span>
+    <strong id="waterStat">—</strong>
+    <small>Latest reading</small>
+  </div>
+  <div class="stat power">
+    <div>⚡</div><span>Generator Units</span>
+    <strong>08</strong>
+    <small>Total units</small>
+  </div>
+</section>
+
+<section class="main-grid">
+
+  <div class="photo-panel">
+    <div class="section-head">
+      <h2>Generator Preview</h2>
+      <span id="photoUnit">Generator #1</span>
+    </div>
+    <img src="images/monitoring.jpg"
+     alt="Generator Monitoring"
+     style="width:100%; height:320px; object-fit:contain;">
+    <div class="photo-caption">
+      <span class="dot"></span>
+      <span id="photoName">Generator #1</span>
+    </div>
+  </div>
+
+  <div class="status-panel">
+    <h2>〰 Real-Time Status</h2>
+    <div class="running-box">
+      <span>✓</span>
+      <div><strong id="statusText">Waiting for data</strong>
+      <p id="statusSub">Add an inspection record</p></div>
+    </div>
+
+    <div class="details">
+      <div><span>◷ Running Hours</span><b id="hoursValue">—</b></div>
+      <div><span>⛽ Diesel Level</span><b id="dieselValue">—</b></div>
+      <div><span>💧 Oil Condition</span><b id="oilValue">—</b></div>
+      <div><span>🌊 Water Level</span><b id="waterValue">—</b></div>
+      <div><span>🔋 Battery</span><b id="batteryValue">—</b></div>
+      <div><span>📅 Last Inspection</span><b id="dateValue">—</b></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="panel" id="units">
+  <div class="section-head">
+    <div><small>YOUR EQUIPMENT</small><h2>Generator Units</h2></div>
+    <span class="muted">Select a generator</span>
+  </div>
+  <div class="unit-grid" id="generatorGrid"></div>
+</section>
+
+<section class="panel chart-panel">
+  <div class="section-head">
+    <div><small>INSPECTION ANALYSIS</small><h2>Diesel Level History</h2></div>
+    <span class="muted">Recorded inspections</span>
+  </div>
+  <div id="chartArea">
+    <p class="muted">Inspection data ඇතුළත් කළ පසු Graph එක පෙන්වයි.</p>
+  </div>
+</section>
+
+<section class="panel" id="entry">
+  <div class="section-head">
+    <div><small>DAILY CHECKLIST</small><h2>Add Inspection</h2></div>
+  </div>
+
+  <form id="inspectionForm">
+    <div class="form-grid">
+      <label>Generator
+        <select id="generator" required></select>
+      </label>
+      <label>Date
+        <input type="date" id="inspectionDate" required>
+      </label>
+      <label>Oil Condition
+        <select id="oil" required>
+          <option value="">Select</option>
+          <option>Normal</option>
+          <option>Low</option>
+          <option>Dirty</option>
+          <option>Needs replacement</option>
+        </select>
+      </label>
+      <label>Water Level
+        <select id="water" required>
+          <option value="">Select</option>
+          <option>Normal</option>
+          <option>Low</option>
+          <option>Leak observed</option>
+          <option>Needs attention</option>
+        </select>
+      </label>
+      <label>Diesel Level
+        <select id="diesel" required>
+          <option value="">Select</option>
+          <option value="100">Full (100%)</option>
+          <option value="75">3/4 (75%)</option>
+          <option value="50">1/2 (50%)</option>
+          <option value="25">1/4 (25%)</option>
+          <option value="10">Low (10%)</option>
+        </select>
+      </label>
+      <label>Battery
+        <select id="battery" required>
+          <option value="">Select</option>
+          <option>Normal</option>
+          <option>Weak</option>
+          <option>Needs attention</option>
+        </select>
+      </label>
+      <label>Running Hours
+        <input type="number" id="hours" min="0" step="0.1" placeholder="e.g. 1250">
+      </label>
+      <label>Remarks
+        <input type="text" id="remarks" placeholder="Other details">
+      </label>
+    </div>
+    <button class="blue-btn" type="submit">Save Inspection</button>
+    <span id="message"></span>
+  </form>
+</section>
+
+<section class="panel" id="records">
+  <div class="section-head">
+    <h2>Recent Inspection Records</h2>
+    <button class="blue-btn" onclick="exportCSV()">↓ Download Report</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th><th>Generator</th><th>Oil</th>
+          <th>Water</th><th>Diesel</th><th>Battery</th>
+          <th>Hours</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="recordsBody"></tbody>
+    </table>
+  </div>
+</section>
+<!-- AUTOMATIC WARNINGS -->
+<section class="panel" id="warnings">
+    <div class="section-head">
+      <h2>🔔 Automatic Warning System</h2>
+      <span class="muted">Inspection Alerts</span>
+    </div>
+    <div id="warningList">
+      No warnings available.
+    </div>
+  </section>
+  
+  <!-- SERVICE REMINDER -->
+  <section class="panel" id="service">
+    <div class="section-head">
+      <h2>🛠 Service Reminder</h2>
+    </div>
+  
+    <form id="serviceForm" class="form-grid">
+      <label>Generator
+        <select id="serviceGenerator"></select>
+      </label>
+  
+      <label>Service Type
+        <select id="serviceType">
+          <option>Oil Change</option>
+          <option>Filter Change</option>
+          <option>General Service</option>
+          <option>Battery Check</option>
+        </select>
+      </label>
+  
+      <label>Next Service Date
+        <input type="date" id="serviceDate" required>
+      </label>
+  
+      <button class="blue-btn" type="submit">
+        Save Reminder
+      </button>
+    </form>
+  
+    <div id="serviceList"></div>
+  </section>
+  
+  <!-- ADVANCED ANALYTICS -->
+  <section class="panel" id="analytics">
+    <div class="section-head">
+      <h2>📊 Advanced Analytics</h2>
+    </div>
+  
+    <div class="analytics-grid">
+      <div class="analytics-card">
+        <small>Total Inspections</small>
+        <h2 id="totalInspections">0</h2>
+      </div>
+      <div class="analytics-card">
+        <small>Normal Units</small>
+        <h2 id="normalUnits">0</h2>
+      </div>
+      <div class="analytics-card">
+        <small>Attention Required</small>
+        <h2 id="alertUnits">0</h2>
+      </div>
+      <div class="analytics-card">
+        <small>Average Diesel</small>
+        <h2 id="averageDiesel">0%</h2>
+      </div>
+    </div>
+  
+    <div id="analyticsGraph"></div>
+  </section>
+  
+  <!-- GENERATOR HISTORY -->
+  <section class="panel" id="history">
+    <div class="section-head">
+      <h2>🕒 Generator History</h2>
+      <select id="historyFilter">
+        <option value="All">All Generators</option>
+      </select>
+    </div>
+  
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Generator</th>
+            <th>Diesel</th>
+            <th>Oil</th>
+            <th>Water</th>
+            <th>Hours</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </section>
+  
+  <!-- MONTHLY COMPARISON -->
+  <section class="panel" id="monthly">
+    <div class="section-head">
+      <h2>📅 Monthly Comparison</h2>
+    </div>
+  
+    <div class="form-grid">
+      <label>First Month
+        <input type="month" id="monthOne">
+      </label>
+      <label>Second Month
+        <input type="month" id="monthTwo">
+      </label>
+    </div>
+  
+    <button class="blue-btn" onclick="compareMonths()">
+      Compare Months
+    </button>
+  
+    <div id="comparisonResult"></div>
+  </section>
+  
+  <!-- BACKUP AND REPORTS -->
+  <section class="panel" id="backup">
+    <div class="section-head">
+      <h2>💾 Backup & Reports</h2>
+    </div>
+  
+    <div class="backup-actions">
+      <button class="blue-btn" onclick="downloadBackup()">
+        ↓ Download Backup
+      </button>
+  
+      <button class="blue-btn" onclick="document.getElementById('backupFile').click()">
+        ↑ Restore Backup
+      </button>
+  
+      <button class="blue-btn" onclick="printReport()">
+        📄 Download PDF
+      </button>
+    </div>
+  
+    <input type="file" id="backupFile"
+           accept=".json" hidden
+           onchange="restoreBackup(event)">
+  
+    <p class="muted">
+      Keep a backup of your inspection records regularly.
+    </p>
+  </section>
+
+<footer>© 2026 Generator Monitoring System | Power Management</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
